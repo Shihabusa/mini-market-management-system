@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4efe4;
+  --color-paper-2: #faf7f0;
+  --color-kraft: #e7decb;
+  --color-kraft-2: #d8cdb5;
+  --color-ink: #17150f;
+  --color-ink-2: #2a261c;
+  --color-ink-soft: #3a352a;
+  --color-taupe: #8a8272;
+  --color-taupe-2: #b3aa97;
+  --color-vermilion: #e0451c;
+  --color-vermilion-dark: #b93412;
+  --color-vermilion-light: #f4784f;
+  --color-ledger: #1f6b4a;
+  --color-ledger-light: #3f9a72;
+  --color-amber: #c98a0b;
+
+  --font-display: "Archivo Black", "Arial Black", "Helvetica Neue", sans-serif;
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+  --font-bengali: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", sans-serif;
+}
+
+/* Bengali copy: no uppercase transforms, no tracking, generous leading */
+.bn {
+  font-family: var(--font-bengali);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.85;
+}
+
+.bn-h {
+  font-family: var(--font-bengali);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.bn .font-mono,
+.bn-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.75;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-vermilion);
+  color: #fff;
+}
+
+/* --- paper grain ------------------------------------------------------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+
+.grain-fixed::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
+}
+
+/* --- shop awning ------------------------------------------------------- */
+.awning {
+  background-image: repeating-linear-gradient(
+    115deg,
+    var(--color-ink) 0 34px,
+    var(--color-ink) 34px 34px,
+    var(--color-vermilion) 34px 68px
+  );
+}
+
+.awning-soft {
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(23, 21, 15, 0.92) 0 26px,
+    rgba(23, 21, 15, 0.92) 26px 52px,
+    rgba(224, 69, 28, 0.95) 52px 78px
+  );
+}
+
+/* --- micro label ------------------------------------------------------- */
+.micro {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.micro-sm {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.rule {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+/* --- receipt tape: perforated top and bottom edge ---------------------- */
+.tape {
+  --tooth: 9px;
+  --tear: radial-gradient(var(--tooth) at 50% 0, transparent 96%, #000 100%);
+  --tear-bottom: radial-gradient(var(--tooth) at 50% 100%, transparent 96%, #000 100%);
+  background: var(--color-paper-2);
+  border: 1px solid rgba(23, 21, 15, 0.14);
+
+  -webkit-mask-image: var(--tear), var(--tear-bottom);
+  -webkit-mask-size: calc(var(--tooth) * 2) 100%;
+  -webkit-mask-repeat: repeat-x;
+  -webkit-mask-position: 0 0, 0 100%;
+  -webkit-mask-composite: source-in;
+
+  mask-image: var(--tear), var(--tear-bottom);
+  mask-size: calc(var(--tooth) * 2) 100%;
+  mask-repeat: repeat-x;
+  mask-position: 0 0, 0 100%;
+  mask-composite: intersect;
+}
+
+/* --- inputs ------------------------------------------------------------ */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+  padding: 9px 2px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.field::placeholder {
+  color: var(--color-taupe-2);
+}
+
+.field:focus {
+  border-color: var(--color-vermilion);
+  background: color-mix(in srgb, var(--color-vermilion) 6%, transparent);
+}
+
+select.field {
+  appearance: none;
+  border-radius: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 11px 18px;
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.3, 1), background-color 140ms ease, color 140ms ease,
+    box-shadow 140ms ease;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-vermilion);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.btn-primary:hover {
+  background: var(--color-vermilion-dark);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1.5px solid color-mix(in srgb, var(--color-ink) 32%, transparent);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+}
+
+.btn-dark {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-dark:hover {
+  background: var(--color-ink-soft);
+}
+
+/* --- scrollbar --------------------------------------------------------- */
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--color-kraft) 60%, transparent);
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-taupe) 70%, transparent);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
